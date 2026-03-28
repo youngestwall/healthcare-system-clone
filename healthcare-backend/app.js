@@ -13,7 +13,6 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./src/config/swagger.config');
 
 const { appConfig } = require('./src/config');
-const { initializeConfig } = require('./src/config');
 
 // 🎯 IMPORT ROUTES
 const authRoutes = require('./src/routes/auth.routes');
@@ -47,12 +46,6 @@ const notificationRoutes = require('./src/routes/notification.routes');
 
 // 🚀 KHỞI TẠO ỨNG DỤNG EXPRESS
 const app = express();
-
-// 🔧 KHỞI TẠO CẤU HÌNH HỆ THỐNG
-initializeConfig().catch(error => {
-  console.error('❌ Lỗi khởi tạo cấu hình:', error);
-  process.exit(1);
-});
 
 // 🔒 MIDDLEWARE BẢO MẬT
 app.use(helmet({
